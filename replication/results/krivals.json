@@ -1,0 +1,128 @@
+{
+ "equal_shares": [
+  {
+   "H": "1/2",
+   "k": 1,
+   "first": "53/200",
+   "first_kappa_upper": 0.9985697262968143,
+   "critical": "63/200",
+   "critical_kappa_upper": 0.9901153563681225
+  },
+  {
+   "H": "1/2",
+   "k": 2,
+   "first": "119/200",
+   "first_kappa_upper": 0.9957045621727735,
+   "critical": "18/25",
+   "critical_kappa_upper": 0.9954472864020263
+  },
+  {
+   "H": "1/2",
+   "k": 3,
+   "first": "209/200",
+   "first_kappa_upper": 0.9975213851548861,
+   "critical": "32/25",
+   "critical_kappa_upper": 0.9993233200084278
+  },
+  {
+   "H": "1/2",
+   "k": 5,
+   "first": "127/50",
+   "first_kappa_upper": 0.9999913072196757,
+   "critical": "319/100",
+   "critical_kappa_upper": 0.9995988156001598
+  },
+  {
+   "H": "1/2",
+   "k": 10,
+   "first": "3667/200",
+   "first_kappa_upper": 0.9999709787111012,
+   "critical": "4797/200",
+   "critical_kappa_upper": 0.9999971741613451
+  },
+  {
+   "H": "1",
+   "k": 1,
+   "first": "129/200",
+   "first_kappa_upper": 0.9993549872753882,
+   "critical": "73/100",
+   "critical_kappa_upper": 0.997296649119666
+  },
+  {
+   "H": "1",
+   "k": 2,
+   "first": "353/200",
+   "first_kappa_upper": 0.9986873019708742,
+   "critical": "413/200",
+   "critical_kappa_upper": 0.9987111285702498
+  },
+  {
+   "H": "1",
+   "k": 3,
+   "first": "161/40",
+   "first_kappa_upper": 0.9999578639393149,
+   "critical": "121/25",
+   "critical_kappa_upper": 0.9997870009744754
+  },
+  {
+   "H": "1",
+   "k": 5,
+   "first": "2023/100",
+   "first_kappa_upper": 0.9999553418200852,
+   "critical": "5091/200",
+   "critical_kappa_upper": 0.9999698895895202
+  },
+  {
+   "H": "1",
+   "k": 10,
+   "first": "360416/25",
+   "first_kappa_upper": 0.9999999974221196,
+   "critical": "4109101/200",
+   "critical_kappa_upper": 0.9999999981358751
+  }
+ ],
+ "unequal_shares": [
+  {
+   "share_type1": "1/4",
+   "H": "1",
+   "k": 1,
+   "first": "119/200",
+   "critical": "17/25"
+  },
+  {
+   "share_type1": "1/4",
+   "H": "1",
+   "k": 2,
+   "first": "319/200",
+   "critical": "381/200"
+  },
+  {
+   "share_type1": "1/4",
+   "H": "1",
+   "k": 3,
+   "first": "721/200",
+   "critical": "889/200"
+  },
+  {
+   "share_type1": "3/4",
+   "H": "1",
+   "k": 1,
+   "first": "139/200",
+   "critical": "39/50"
+  },
+  {
+   "share_type1": "3/4",
+   "H": "1",
+   "k": 2,
+   "first": "193/100",
+   "critical": "89/40"
+  },
+  {
+   "share_type1": "3/4",
+   "H": "1",
+   "k": 3,
+   "first": "89/20",
+   "critical": "1047/200"
+  }
+ ]
+}

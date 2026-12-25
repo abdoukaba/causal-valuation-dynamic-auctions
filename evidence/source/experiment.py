@@ -1,0 +1,128 @@
+"""Reproducible, synthetic experiment; no external data. Python 3, NumPy/SciPy/Matplotlib.
+Continuous-time model approximated by at most one arrival per time cell, linear
+belief interpolation, exact hard allocation/payment on tick grids.
+"""
+import numpy as np
+from scipy.sparse import csr_matrix
+from scipy.special import logsumexp
+
+class Model:
+    def __init__(self,A=8,P=41,M=24,H=1.,eps=.12,mechanism='first',disclose=False,regularizer='uniform'):
+        self.A=A; self.P=P; self.M=M; self.H=H; self.eps=eps; self.mechanism=mechanism
+        self.h=.2/A; self.B=2*A; self.bids=np.arange(A+1)*self.h
+        self.p=np.linspace(0,1,P); self.arr=-np.expm1(-H/M)
+        self.feas=np.arange(self.B+1)[:,None]>=np.arange(A+1)[None,:]
+        self.logrho=np.where(self.feas,-np.log(self.feas.sum(1,keepdims=True)),-np.inf)
+        assert mechanism in ('first','second') and regularizer in ('uniform','anchor','shannon')
+        self.regularizer=regularizer
+        if regularizer=='anchor':
+            # Fixed truncated Gaussian on affordable ticks. No dependence on the flow.
+            weights=np.where(self.feas,-.5*((self.bids-.10)/.05)**2,-np.inf)
+            self.logrho=weights-logsumexp(weights,axis=1,keepdims=True)
+        if regularizer=='shannon':
+            # The counting measure is unnormalized: utility adds epsilon times Shannon entropy.
+            self.logrho=np.where(self.feas,0.,-np.inf)
+        self.disclose=disclose
+        self.initial=np.zeros((self.B+1,P))
+        if disclose: self.initial[-1,0]=self.initial[-1,-1]=.5
+        else: self.initial[-1,(P-1)//2]=1
+        # mark 0 loss/abstain; j+1 win and payment j ticks
+        self.mark=np.zeros((2,A+1,2,A+1,A+2))
+        self.rew=np.zeros((2,A+1,2,A+1))
+        self.score_shift=np.array([0,A//2]) # quality offset 0.10
+        assert A%2==0 and P%2==1
+        for s in range(2):
+          for a in range(A+1):
+            for r in range(2):
+              for m in range(A+1):
+                if a==0: w=0.
+                elif m==0: w=1.
+                else:
+                    diff=a+self.score_shift[s]-m-self.score_shift[r]
+                    w=1. if diff>0 else (.5 if diff==0 else 0.)
+                pay=a if mechanism=='first' else (max(0,m+self.score_shift[r]-self.score_shift[s]) if m else 0)
+                self.mark[s,a,r,m,0]=1-w
+                if w:
+                    assert 0<=pay<=a
+                    self.mark[s,a,r,m,pay+1]=w
+                    self.rew[s,a,r,m]=w*(.12+.13*s+.35*self.bids[m]-self.h*pay)
+        assert np.allclose(self.mark.sum(-1),1)
+    def kernels(self,q):
+        # q actual joint regime and submitted bid
+        l=np.einsum('sarmj,rm->saj',self.mark,q,optimize=True)
+        rs=np.einsum('sarm,rm->sa',self.rew,q,optimize=True)
+        r=(1-self.p[:,None])*rs[0]+self.p[:,None]*rs[1]
+        mats=[]
+        for a in range(self.A+1):
+          ak=[]
+          for j in np.flatnonzero(l[:,a,:].sum(0)>0.):
+            p1=self.p*l[1,a,j]; w=p1+(1-self.p)*l[0,a,j]
+            po=np.divide(p1,w,out=self.p.copy(),where=w>0)
+            z=np.clip(po*(self.P-1),0,self.P-1); lo=np.floor(z).astype(int); hi=np.minimum(lo+1,self.P-1)
+            rows=np.tile(np.arange(self.P),2)
+            K=csr_matrix((np.r_[w*(1-z+lo),w*(z-lo)],(rows,np.r_[lo,hi])),shape=(self.P,self.P))
+            ak.append((max(j-1,0),K,j))
+          mats.append(ak)
+        return l,r,mats
+    def backward(self,kernels,monetary=False):
+        V=np.zeros((self.B+1,self.P)); policies=[]; values=[V.copy()]
+        for l,r,k in kernels[::-1]:
+          Q=np.full((self.B+1,self.P,self.A+1),-np.inf)
+          for a,marks in enumerate(k):
+            v=np.zeros((self.B+1-a,self.P))
+            for cost,K,j in marks:
+                v+=(K@V[a-cost:self.B+1-cost].T).T
+            Q[a:,:,a]=v+r[:,a]
+          if monetary:
+            U=Q.max(-1); action=Q.argmax(-1); pi=np.eye(self.A+1)[action]
+          else:
+            z=Q/self.eps+self.logrho[:,None,:]
+            logz=logsumexp(z,axis=-1); U=self.eps*logz
+            pi=np.exp(z-logz[:,:,None])
+          V=(1-self.arr)*V+self.arr*U
+          policies.append(pi); values.append(V.copy())
+        return policies[::-1],values[::-1]
+    def forward(self,kernels,policies):
+        mu=self.initial.copy(); flows=[]; profit=spend=wins=kl=0.; beliefs=[]
+        for (l,r,k),pi in zip(kernels,policies):
+          m=mu[:,:,None]*pi
+          q1=np.einsum('bpa,p->a',m,self.p)
+          q0=np.einsum('bpa,p->a',m,1-self.p)
+          flows.append(np.stack([q0,q1])); beliefs.append(float(np.sum(mu*(self.p-.5)**2)))
+          after=np.zeros_like(mu)
+          profit+=self.arr*np.sum(m*r[None,:,:])
+          lograt=np.zeros_like(pi); np.log(pi,out=lograt,where=pi>0)
+          lograt-=np.where(self.feas[:,None,:],self.logrho[:,None,:],0.)
+          kl+=self.arr*np.sum(m*lograt)
+          for a,marks in enumerate(k):
+            for cost,K,j in marks:
+              u=m[a:,:,a]
+              moved=(K.T@u.T).T
+              after[a-cost:self.B+1-cost]+=moved
+              if j>0:
+                wins+=self.arr*moved.sum(); spend+=self.arr*cost*self.h*moved.sum()
+          mu=(1-self.arr)*mu+self.arr*after
+          assert abs(mu.sum()-1)<1e-9 and mu.min()>-1e-12
+        return np.array(flows),dict(profit=profit,spend=spend,wins=wins,kl=kl,posterior_variance=float(np.sum(mu*(self.p-.5)**2)),mean_budget=float(np.sum(mu*np.arange(self.B+1)[:,None]*self.h)))
+    def solve(self,init='uniform',tol=2e-8):
+        if init=='uniform': q=np.full((self.M,2,self.A+1),.5/(self.A+1))
+        else:
+            q=np.zeros((self.M,2,self.A+1)); q[:,:,0 if init=='zero' else -1]=.5
+        for it in range(1,151):
+            kernels=[self.kernels(qt) for qt in q]
+            pi,v=self.backward(kernels)
+            out,stats=self.forward(kernels,pi)
+            res=.5*np.max(np.abs(out-q).sum((1,2)))
+            if res<tol: break
+            q=.5*q+.5*out
+        else: raise ArithmeticError(f'Did not converge, residual = {res}')
+        assert np.allclose(out.sum(axis=-1),.5,atol=2e-10,rtol=0.)
+        mon,vm=self.backward(kernels,monetary=True)
+        _,br=self.forward(kernels,mon)
+        stats.update(residual=res,iterations=it,monetary_br=br['profit'],gap=br['profit']-stats['profit'],avg_bid=float(np.mean(np.sum(out*self.bids[None,None,:],axis=(1,2)))),budget_identity=abs(stats['mean_budget']+stats['spend']-np.sum(self.initial*np.arange(self.B+1)[:,None]*self.h)))
+        utility=stats['profit']-self.eps*stats['kl']
+        assert abs(utility-(self.initial*v[0]).sum())<1.e-10
+        assert abs(br['profit']-(self.initial*vm[0]).sum())<1.e-10
+        assert stats['gap']>=-1.e-10 and stats['budget_identity']<1.e-10
+        if self.regularizer=='shannon': stats['entropy']=-stats.pop('kl')
+        return q,pi,kernels,stats

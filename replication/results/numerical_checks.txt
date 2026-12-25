@@ -1,0 +1,6 @@
+PASS: projected response residuals, payment accounting, monetary best-response gains and commitment evaluations.
+PASS: 16 within-regime and between-regime decompositions.
+PASS: one winner when any bid is positive, payment feasibility, interpolation at posterior means, Gibbs feasibility.
+PASS: all matched-population means and standard errors recomputed from 180 pilot simulations.
+PASS: new 24,576 matched markets, 64 independent-campaign blocks and 8 Poisson forward diagnostics.
+Python 3.12.16, NumPy 2.3.5, SciPy 1.17.0, Matplotlib 3.10.8

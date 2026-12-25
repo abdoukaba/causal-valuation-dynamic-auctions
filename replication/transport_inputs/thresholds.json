@@ -1,0 +1,8 @@
+{
+  "source": "iPinYou season 1, 16 March 2013, unique bid identifier, retain first impression if duplicated",
+  "bid": 300, "n": 2060266, "wins": 1395393, "binding": 326799,
+  "cutoffs": [75, 225],
+  "winning_payments_below": [828713, 1354562],
+  "binding_at_or_above": [24231, 4663],
+  "losses_with_floor_above_bid": 0
+}

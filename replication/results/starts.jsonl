@@ -1,0 +1,4 @@
+{"mechanism": "first", "start": "zero", "residual": 1.9086632333659148e-08, "distance": 1.8556618401610603e-08}
+{"mechanism": "first", "start": "high", "residual": 1.7055979420477207e-08, "distance": 2.77212491156531e-08}
+{"mechanism": "second", "start": "zero", "residual": 1.563140688762288e-08, "distance": 2.8785173532969166e-09}
+{"mechanism": "second", "start": "high", "residual": 1.1410367588282622e-08, "distance": 2.035090174504206e-08}
