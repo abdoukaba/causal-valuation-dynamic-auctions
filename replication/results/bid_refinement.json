@@ -1,0 +1,40 @@
+[
+  {
+    "mechanism": "first",
+    "positive_bids": 32,
+    "budget_levels": 65,
+    "belief_nodes": 41,
+    "time_cells": 24,
+    "profit": 0.055378376383044395,
+    "spend": 0.05974264915111891,
+    "wins": 0.4895285713101798,
+    "kl": 0.008887417996948364,
+    "posterior_variance": 0.037908040524411706,
+    "mean_budget": 0.34025735084888065,
+    "residual": 1.4866570980341665e-08,
+    "iterations": 25,
+    "monetary_br": 0.07077345833482027,
+    "gap": 0.015395081951775871,
+    "avg_bid": 0.0979455830399412,
+    "budget_identity": 4.440892098500626e-16
+  },
+  {
+    "mechanism": "second",
+    "positive_bids": 32,
+    "budget_levels": 65,
+    "belief_nodes": 41,
+    "time_cells": 24,
+    "profit": 0.08879300899020307,
+    "spend": 0.029050945954594145,
+    "wins": 0.48961696908493685,
+    "kl": 0.02819133617523441,
+    "posterior_variance": 0.04925650844184303,
+    "mean_budget": 0.37094905404540546,
+    "residual": 1.679179270890757e-08,
+    "iterations": 25,
+    "monetary_br": 0.11562544260242173,
+    "gap": 0.026832433612218667,
+    "avg_bid": 0.1132145767630454,
+    "budget_identity": 4.440892098500626e-16
+  }
+]

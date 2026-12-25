@@ -1,0 +1,57 @@
+episodes with disclosure runs: [0, 1, 2, 3, 4]
+
+[expected conversions]  n=40 (8 focal agents x 5 episodes)
+  pilot private gain P      mean    12.32   >0 in 90%
+  full-rollout change A     mean     7.98
+  within-market gain W      mean     9.51  (all have signal vs only j lacks it)
+  offset 1 - sumA/sumP        0.35   95% CI pairs [0.15 0.49]  episodes [0.1  0.44]
+  pilot spillover on the 47 rivals (total) mean    -2.34
+  share 12/48: adopters gain    13.71 -> same agents at full rollout    10.65  (kept 78%); non-adopters   -0.24
+  share 24/48: adopters gain     9.77 -> same agents at full rollout     7.65  (kept 78%); non-adopters   -0.62
+  share 36/48: adopters gain     9.94 -> same agents at full rollout     8.80  (kept 89%); non-adopters   -3.85
+  market total: no signal      895.2  all signal     1315.9
+
+[surplus = target CPA x expected conversions - spend]  n=40 (8 focal agents x 5 episodes)
+  pilot private gain P      mean   308.32   >0 in 72%
+  full-rollout change A     mean   227.32
+  within-market gain W      mean   145.43  (all have signal vs only j lacks it)
+  offset 1 - sumA/sumP        0.26   95% CI pairs [-0.82  0.95]  episodes [-0.2   0.56]
+  pilot spillover on the 47 rivals (total) mean   106.63
+  share 12/48: adopters gain   722.98 -> same agents at full rollout   524.32  (kept 73%); non-adopters   20.98
+  share 24/48: adopters gain   448.56 -> same agents at full rollout   390.53  (kept 87%); non-adopters  108.39
+  share 36/48: adopters gain   415.51 -> same agents at full rollout   403.16  (kept 97%); non-adopters  125.17
+  market total: no signal   -20659.8  all signal    -2220.0
+
+[spend]  n=40 (8 focal agents x 5 episodes)
+  pilot private gain P      mean   724.81   >0 in 80%
+  full-rollout change A     mean   437.07
+  within-market gain W      mean   641.70  (all have signal vs only j lacks it)
+  offset 1 - sumA/sumP        0.40   95% CI pairs [0.31 0.5 ]  episodes [0.29 0.47]
+  pilot spillover on the 47 rivals (total) mean  -313.45
+  share 12/48: adopters gain   510.43 -> same agents at full rollout   423.31  (kept 83%); non-adopters  -29.24
+  share 24/48: adopters gain   470.18 -> same agents at full rollout   338.61  (kept 72%); non-adopters -137.20
+  share 36/48: adopters gain   484.64 -> same agents at full rollout   401.01  (kept 83%); non-adopters -492.60
+  market total: no signal   101046.1  all signal   120515.4
+
+[payment rule, standard market]
+  ep 0: 2nd price conv  1313.3 spend  122488.1 surplus   -4148.0 | 1st price conv  1260.9 spend  133500.5 surplus  -20858.8
+  ep 1: 2nd price conv  1399.9 spend  124725.4 surplus    1153.3 | 1st price conv  1333.2 spend  135117.9 surplus  -14825.5
+  ep 2: 2nd price conv  1318.6 spend  119086.4 surplus   -1845.1 | 1st price conv  1300.0 spend  130576.0 surplus  -15416.1
+  ep 3: 2nd price conv  1294.9 spend  121073.3 surplus   -3146.9 | 1st price conv  1247.4 spend  131246.3 surplus  -18694.0
+  ep 4: 2nd price conv  1252.7 spend  115204.0 surplus   -3113.4 | 1st price conv  1206.4 spend  126656.5 surplus  -18727.8
+
+[commitment vs adaptation, objective = score; standard market]
+  agent  0 (5 eps): adaptive     18.3 [ 24.9 conv] | constant m=1     25.4 | tuned out-of-episode     25.4 [ 25.4 conv, m=[1.0, 1.0, 1.0, 1.0, 1.0]] | best in hindsight     29.7
+       score by m 0.5:4 0.75:20 1.0:25 1.25:22 1.5:15
+  agent  3 (5 eps): adaptive     13.2 [ 13.2 conv] | constant m=1     17.5 | tuned out-of-episode     13.1 [ 14.7 conv, m=[1.25, 1.0, 1.25, 1.0, 1.25]] | best in hindsight     22.8
+       score by m 0.5:1 0.75:15 1.0:17 1.25:17 1.5:11
+  agent  1 (5 eps): adaptive     18.2 [ 35.0 conv] | constant m=1     16.2 | tuned out-of-episode     16.0 [ 23.2 conv, m=[1.25, 1.25, 1.5, 1.25, 1.25]] | best in hindsight     24.3
+       score by m 0.5:0 0.75:4 1.0:16 1.25:19 1.5:19
+
+[commitment vs adaptation, objective = surplus; standard market]
+  agent  0 (5 eps): adaptive   -396.1 [ 24.9 conv] | constant m=1    388.2 | tuned out-of-episode    706.0 [ 19.8 conv, m=[0.75, 0.75, 0.75, 0.75, 0.75]] | best in hindsight    719.7
+       surplus by m 0.5:210 0.75:706 1.0:388 1.25:-127 1.5:-567
+  agent  3 (5 eps): adaptive    311.8 [ 13.2 conv] | constant m=1    240.6 | tuned out-of-episode    516.8 [ 14.7 conv, m=[0.75, 0.75, 0.75, 0.75, 0.75]] | best in hindsight    535.3
+       surplus by m 0.5:69 0.75:517 1.0:241 1.25:-162 1.5:-507
+  agent  1 (5 eps): adaptive  -1199.6 [ 35.0 conv] | constant m=1     70.2 | tuned out-of-episode     62.3 [ 11.7 conv, m=[0.75, 0.75, 1.0, 0.75, 0.75]] | best in hindsight     88.8
+       surplus by m 0.5:6 0.75:80 1.0:70 1.25:-241 1.5:-792

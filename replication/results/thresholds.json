@@ -1,0 +1,31 @@
+{
+  "epsilon_scale": 10000,
+  "ratio_scale": 10000000,
+  "steps": 14,
+  "bounds": [
+    {
+      "rule": "first",
+      "epsilon": 6102,
+      "lower": 10001256,
+      "upper": 10001263
+    },
+    {
+      "rule": "first",
+      "epsilon": 6103,
+      "lower": 9999917,
+      "upper": 9999923
+    },
+    {
+      "rule": "critical",
+      "epsilon": 5425,
+      "lower": 10001454,
+      "upper": 10001460
+    },
+    {
+      "rule": "critical",
+      "epsilon": 5426,
+      "lower": 9999907,
+      "upper": 9999913
+    }
+  ]
+}
