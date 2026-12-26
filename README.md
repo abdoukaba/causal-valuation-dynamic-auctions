@@ -4,7 +4,7 @@
 
 Code archive for the manuscript submitted to the *Journal of Economic Dynamics and Control*. Author: Abdou Kaba (University of San Francisco).
 
-This archive contains all code, aggregate inputs, simulation and certificate outputs, and instructions needed to reproduce every table and figure in the paper and its Online Appendix (Online Resources 1A and 1B; Sections OA.1–OA.9 and OB.1–OB.8). No individual advertising records or fitted per-user predictions are included. `docs/Technical_Report.pdf` is an earlier technical report kept for reference; the paper does not cite it.
+This archive contains all code, aggregate inputs, simulation and certificate outputs, and instructions needed to reproduce every table and figure in the paper and its Online Appendix (Online Resources 1A and 1B; Sections OA.1–OA.9 and OB.1–OB.8). No individual advertising records or fitted per-user predictions are included.
 
 ## Map from the paper to the code
 
@@ -68,7 +68,7 @@ The audit compares the estimates in the two numerical exercises, checks the deco
 
 For a complete rebuild of the record-level Criteo analysis, read evidence/README.md. It explains the data source, checksum and private cache. The original Criteo uplift data are subject to the provider's distribution terms. Eligibility was randomized by Criteo. The order and quotas were imposed by the researcher. JD.com microdata were not used. Neither study calibrates the adoption model.
 
-The optional visit-based sensitivity exercise in the earlier technical report (docs/Technical_Report.pdf, Part A, Section 14) uses separate archived Criteo visit statistics and iPinYou counts. It does not supply conversion estimates for Section 2. See replication/transport_inputs/README.md.
+The optional visit-based sensitivity exercise, which the paper does not report, uses separate archived Criteo visit statistics and iPinYou counts. It does not supply conversion estimates for Section 2. See replication/transport_inputs/README.md.
 
 ## Rebuild partial adoption and the entry decomposition without user records
 
@@ -110,13 +110,13 @@ To rebuild the new results from their underlying inputs, run the following comma
 
 The full matched-market simulation runs 33,554,432 markets. It compiles causal_pairs.cpp in a temporary directory and needs a C++17 compiler available as c++ or through CXX. The other scripts require no C++ compiler. Keep assertions enabled. Fixed seeds make the block results reproducible in the tested environment. Floating-point libraries can differ slightly across systems.
 
-The synthetic market supplies Tables 4, 6 and 8–10 in the paper. The exercise in the earlier technical report (docs/Technical_Report.pdf, Part A, Section 14) starts with archived Criteo moment summaries and iPinYou counts. It makes explicit assumptions linking the sources. See transport_inputs/README.md for provenance, limitations and the optional record-level reconstruction. No individual records are distributed. The supplementary calculations are independent of the synthetic disclosure experiment.
+The synthetic market supplies Tables 4, 6 and 8–10 in the paper. The optional visit-based sensitivity exercise, which the paper does not report, starts with archived Criteo moment summaries and iPinYou counts. It makes explicit assumptions linking the sources. See transport_inputs/README.md for provenance, limitations and the optional record-level reconstruction. No individual records are distributed. The supplementary calculations are independent of the synthetic disclosure experiment.
 
 ## Verify Proposition 1
 
     python verify_theorem1_horizons.py
 
-This short verification uses only the Python standard library. The program reads threshold_witnesses.json and reconstructs Table OA.2 (Section OA.3.3 of the Online Appendix), for both mechanisms at seven horizons. It checks the passing weights, excludes every lower grid point within the stated polynomial class, and bounds the threshold for all admissible time weights to width 0.0001. The output is results/theorem1_horizons.csv. The paper uses Figure OA.1 for the fixed-score Gibbs illustration, Figure 1 for the certified regions and Figure 2 for adoption. Figure OB.1 shows the quota comparisons, and Figure 1 of the earlier technical report (docs/Technical_Report.pdf, Part A) shows the market simulations.
+This short verification uses only the Python standard library. The program reads threshold_witnesses.json and reconstructs Table OA.2 (Section OA.3.3 of the Online Appendix), for both mechanisms at seven horizons. It checks the passing weights, excludes every lower grid point within the stated polynomial class, and bounds the threshold for all admissible time weights to width 0.0001. The output is results/theorem1_horizons.csv. The paper uses Figure OA.1 for the fixed-score Gibbs illustration, Figure 1 for the certified regions and Figure 2 for adoption. Figure OB.1 shows the quota comparisons.
 
 ## Check the archived results
 
@@ -127,7 +127,7 @@ This short verification uses only the Python standard library. The program reads
     python report.py
     python plot_tiles.py
 
-The first command audits 70 boxes and all 1,840 time intervals for the new pooled bounds. It also checks that the parameter intervals match without gaps and exports results/coverage.csv. The next two programs audit 264 time intervals over 11 comparisons for the first six rows of Table 3 and 264 intervals over six tests at the smaller budget. The Decimal checks use 60-digit arithmetic on archived upper bounds. The separate program check_horizons.py covers 36 numerical policy solves at longer horizons. The final commands check numerical identities and regenerate figures/numerics.pdf (docs/Technical_Report.pdf, Part A, Figure 1) and figures/coverage.pdf (Figure 1).
+The first command audits 70 boxes and all 1,840 time intervals for the new pooled bounds. It also checks that the parameter intervals match without gaps and exports results/coverage.csv. The next two programs audit 264 time intervals over 11 comparisons for the first six rows of Table 3 and 264 intervals over six tests at the smaller budget. The Decimal checks use 60-digit arithmetic on archived upper bounds. The separate program check_horizons.py covers 36 numerical policy solves at longer horizons. The final commands check numerical identities and regenerate figures/numerics.pdf (market simulations, not shown in the paper) and figures/coverage.pdf (Figure 1).
 
 ## Rebuild the analytical bounds
 
