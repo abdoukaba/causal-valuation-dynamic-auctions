@@ -1,0 +1,8 @@
+cff-version: 1.1.0
+message: "If you use this software, please cite it as below."
+authors:
+  - family-names: Kaba
+    given-names: Abdou
+title: "abdoukaba/causal-valuation-dynamic-auctions: v1.0.0 – code for causal-valuation-in-dynamic-advertising-auctions"
+version: v1.0.0
+date-released: 2026-12-26
