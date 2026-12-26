@@ -2,7 +2,7 @@
 
 **Causal Valuation and Equilibrium Uniqueness in Dynamic Advertising Auctions**
 
-Code archive for the manuscript submitted to the *Journal of Economic Dynamics and Control* (DOI: [10.5281/zenodo.25638102](https://doi.org/10.5281/zenodo.25638102)). Author: Abdou Kaba (University of San Francisco).
+Code archive for the manuscript submitted to the *Journal of Economic Dynamics and Control*. Author: Abdou Kaba (University of San Francisco).
 
 This archive contains all code, aggregate inputs, simulation and certificate outputs, and instructions needed to reproduce every table and figure in the paper and its Online Appendix (Online Resources 1A and 1B; Sections OA.1–OA.9 and OB.1–OB.8). No individual advertising records or fitted per-user predictions are included. `docs/Technical_Report.pdf` is an earlier technical report kept for reference; the paper does not cite it.
 
