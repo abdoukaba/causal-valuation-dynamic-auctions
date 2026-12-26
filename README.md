@@ -4,7 +4,7 @@
 
 Code archive for the manuscript submitted to the *Journal of Economic Dynamics and Control*. Author: Abdou Kaba (University of San Francisco).
 
-This archive contains all code, aggregate inputs, simulation and certificate outputs, and instructions needed to reproduce every table and figure in the paper and its Online Appendix (Online Resources 1A and 1B; Sections OA.1–OA.9 and OB.1–OB.8). No individual advertising records or fitted per-user predictions are included.
+This archive contains all code, aggregate inputs, simulation and certificate outputs, and instructions needed to reproduce every table and figure in the paper and its Online Appendix (Online Resources 1A and 1B; Sections OA.1–OA.9 and OB.1–OB.8).
 
 ## Map from the paper to the code
 
