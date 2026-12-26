@@ -1,4 +1,4 @@
-# AuctionNet simulation (Section 11.1, Section OA.18, Tables 12, OA.13–OA.15)
+# AuctionNet simulation (Section 11.1, Section OB.8, Tables 12, OB.8–OB.10)
 
 The runs use the open-source AuctionNet environment and its baseline agents
 (Su et al. 2024, https://github.com/alimama-tech/AuctionNet). The environment, value generator,

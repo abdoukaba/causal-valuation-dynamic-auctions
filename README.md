@@ -4,7 +4,7 @@
 
 Code archive for the manuscript submitted to the *Journal of Economic Dynamics and Control* (DOI: [10.5281/zenodo.25638102](https://doi.org/10.5281/zenodo.25638102)). Author: Abdou Kaba (University of San Francisco).
 
-This archive contains all code, aggregate inputs, simulation and certificate outputs, and instructions needed to reproduce every table and figure in the paper and its Online Appendix (Online Resources 1A and 1B; Sections OA.1–OA.9 and OA.10–OA.17). No individual advertising records or fitted per-user predictions are included. `docs/Technical_Report.pdf` is an earlier technical report kept for reference; the paper does not cite it.
+This archive contains all code, aggregate inputs, simulation and certificate outputs, and instructions needed to reproduce every table and figure in the paper and its Online Appendix (Online Resources 1A and 1B; Sections OA.1–OA.9 and OB.1–OB.8). No individual advertising records or fitted per-user predictions are included. `docs/Technical_Report.pdf` is an earlier technical report kept for reference; the paper does not cite it.
 
 ## Map from the paper to the code
 
@@ -18,23 +18,23 @@ This archive contains all code, aggregate inputs, simulation and certificate out
 | Section 8, Table 5 | Components of a bid's advantage (Proposition 4) | replication/bid_decomposition.py, bid_decomposition_solver.py |
 | Section 9, Tables 8 and 9 | Private and market-wide disclosure; randomized bidding | replication/causal_disclosure.py, causal_market.py, check_causal.py |
 | Section 10, Figure 2, Table 10 | Adoption path, commitment and adaptation | evidence/source/saturation.py, replication/entry_values.py |
-| Section 11, Table 11, Figure OA.2, Section OA.16.1 | Criteo eligibility analysis | evidence/ (see evidence/README.md) |
+| Section 11, Table 11, Figure OB.1, Section OB.7.1 | Criteo eligibility analysis | evidence/ (see evidence/README.md) |
 | Section 11 (one sentence; the reweighting is not reported) | Reweighted JD.com coefficients | evidence/source/jd_inputs.csv, evidence/results/rival.csv |
 | Section 11 (attributed and incremental value) | Criteo credited vs incremental conversions | evidence/source/attribution.py |
-| Section 11.1, Table 12, Section OA.17 | AuctionNet audience-signal rollout, commitment and payment rule | auctionnet/ (see auctionnet/README.md) |
+| Section 11.1, Table 12, Section OB.8 | AuctionNet audience-signal rollout, commitment and payment rule | auctionnet/ (see auctionnet/README.md) |
 
 ## Refinement, robustness and audit computations
 
 | Paper | Content | Program |
 |---|---|---|
-| Section 8.1, Table 6, Section OA.11, Table OA.5 | Pilot and rollout contrasts under grid refinement and 14 alternative designs; bidder profit, seller receipts, total surplus | replication/refine_offsets.py (`refine`, `robust`) → results/grid_refinement.csv, robustness.csv |
-| Section 6, Table OA.7 | Theorem 4 payoff bound at the simulated market sizes | replication/finite_bound_table.py → results/finite_bound.csv |
-| Section 9.2, Table OA.10 | Weight tails and effective sample size for sequential evaluation | replication/weight_diagnostics.py → results/weight_diagnostics.csv |
+| Section 8.1, Table 6, Section OB.2, Table OB.1 | Pilot and rollout contrasts under grid refinement and 14 alternative designs; bidder profit, seller receipts, total surplus | replication/refine_offsets.py (`refine`, `robust`) → results/grid_refinement.csv, robustness.csv |
+| Section 6, Table OB.3 | Theorem 4 payoff bound at the simulated market sizes | replication/finite_bound_table.py → results/finite_bound.csv |
+| Section 9.2, Table OB.6 | Weight tails and effective sample size for sequential evaluation | replication/weight_diagnostics.py → results/weight_diagnostics.csv |
 | Section 10.2 | Numerical evaluation of the extrapolation bound (illustrative, not an enclosure) | replication/pilot_bound_example.py → results/pilot_bound_example.json |
 | Section OA.7.3, Tables OA.3–OA.4 | Certified factor and slack for every stored certificate; traced slab | replication/certificate_summary.py → results/certificate_summary.csv |
 | Section 5, after Lemma 2 | First-price tiles recomputed without the Gram-matrix bound (26 of 40 fail) | replication/check_gram_role.py → results/gram_role.csv |
 | Section 11 | Conversion rates under eligibility and exclusion with a joint interval | evidence/source/attribution.py |
-| Section 11.1, Table OA.14 | AuctionNet episode-level contrasts and leave-one-episode-out offsets | auctionnet/episodes.py → auctionnet/results/episodes.json |
+| Section 11.1, Table OB.10 | AuctionNet episode-level contrasts and leave-one-episode-out offsets | auctionnet/episodes.py → auctionnet/results/episodes.json |
 
 ## Bid decomposition (Table 5)
 
@@ -59,10 +59,10 @@ The audit compares the estimates in the two numerical exercises, checks the deco
 
 | Paper | Design and units | Source |
 |---|---|---|
-| Section 11, Table 11, Figure OA.2 | Criteo conversion estimates per 100,000 arrivals under constructed quotas | evidence/results, especially contrasts.csv, family.csv, orders.csv and selection.csv |
+| Section 11, Table 11, Figure OB.1 | Criteo conversion estimates per 100,000 arrivals under constructed quotas | evidence/results, especially contrasts.csv, family.csv, orders.csv and selection.csv |
 | Section 11 (not reported in the current version) | Reweighted JD.com visits per 1,000 users | evidence/source/jd_inputs.csv and evidence/results/rival.csv |
 | Sections 4 and 5, Tables 1–3, Figure 1 | Exact-clock uniqueness and verification of parameter intervals | replication/verify_*.py and replication/check_*.py |
-| Sections 8 and 9, Tables 4, 8 and 9; Section OA.12 | Model profits, receipts and matched auction simulations | replication/results, replication/NUMERICS.md |
+| Sections 8 and 9, Tables 4, 8 and 9; Section OB.3 | Model profits, receipts and matched auction simulations | replication/results, replication/NUMERICS.md |
 | Section 10, Figure 2 | Hidden and informed cohorts and total changes at eight adoption probabilities | evidence/source/saturation.py and evidence/results/saturation.csv |
 | Section 10.3, Table 10 | Performance of optimized targets and adaptive rules, model profit units | replication/entry_values.py and replication/results/entry_values.csv |
 
@@ -81,7 +81,7 @@ Run these commands from this directory. They replace the corresponding tabulatio
 
 ## Inspect the results
 
-Open Gibbs_Auction_Explorer.html in a modern browser. It works offline and does not collect data. An online copy is at https://abdoukaba.github.io/causal-valuation-dynamic-auctions/Gibbs_Auction_Explorer.html. Eight scenarios show the projected response for a campaign at the selected time, budget and posterior, conditional on the stored rival flow. The explorer uses the 0.40 budget design. Changing the state queries one policy. It leaves the entire rival flow fixed. A second panel shows the pilot and rollout contrasts of Table 6 and Table OA.5 for all 16 designs, read from results/grid_refinement.csv and results/robustness.csv.
+Open Gibbs_Auction_Explorer.html in a modern browser. It works offline and does not collect data. An online copy is at https://abdoukaba.github.io/causal-valuation-dynamic-auctions/Gibbs_Auction_Explorer.html. Eight scenarios show the projected response for a campaign at the selected time, budget and posterior, conditional on the stored rival flow. The explorer uses the 0.40 budget design. Changing the state queries one policy. It leaves the entire rival flow fixed. A second panel shows the pilot and rollout contrasts of Table 6 and Table OB.1 for all 16 designs, read from results/grid_refinement.csv and results/robustness.csv.
 
 The commands in the auction sections below run from the replication directory. The programs use Python 3.12 with the versions in requirements.txt. Use a virtual environment and keep Python assertions enabled. The full numerical runs require NumPy, SciPy and Matplotlib. The short Decimal and Fraction audits use only the Python standard library. Read NUMERICS.md for design and output details. No microdata or live service is required.
 
@@ -116,7 +116,7 @@ The synthetic market supplies Tables 4, 6 and 8–10 in the paper. The exercise 
 
     python verify_theorem1_horizons.py
 
-This short verification uses only the Python standard library. The program reads threshold_witnesses.json and reconstructs Table OA.2 (Section OA.3.3 of the Online Appendix), for both mechanisms at seven horizons. It checks the passing weights, excludes every lower grid point within the stated polynomial class, and bounds the threshold for all admissible time weights to width 0.0001. The output is results/theorem1_horizons.csv. The paper uses Figure OA.1 for the fixed-score Gibbs illustration, Figure 1 for the certified regions and Figure 2 for adoption. Figure OA.2 shows the quota comparisons, and Figure 1 of the earlier technical report (docs/Technical_Report.pdf, Part A) shows the market simulations.
+This short verification uses only the Python standard library. The program reads threshold_witnesses.json and reconstructs Table OA.2 (Section OA.3.3 of the Online Appendix), for both mechanisms at seven horizons. It checks the passing weights, excludes every lower grid point within the stated polynomial class, and bounds the threshold for all admissible time weights to width 0.0001. The output is results/theorem1_horizons.csv. The paper uses Figure OA.1 for the fixed-score Gibbs illustration, Figure 1 for the certified regions and Figure 2 for adoption. Figure OB.1 shows the quota comparisons, and Figure 1 of the earlier technical report (docs/Technical_Report.pdf, Part A) shows the market simulations.
 
 ## Check the archived results
 
